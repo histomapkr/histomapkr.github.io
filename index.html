@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://histomapkr.pages.dev; media-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>세계사 강의 보드</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="기원전 3400년부터 지금까지, 연도를 끌면 바뀌는 세계 역사 지도. 지구본과 평면도 위에 칠판처럼 그릴 수 있습니다.">
+<meta name="theme-color" content="#0d3b45">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="globe">
+<div id="stage">
+  <canvas id="gl"></canvas><canvas id="map"></canvas><canvas id="old"></canvas><canvas id="lab"></canvas><canvas id="ink"></canvas>
+</div>
+
+<div id="year"><button id="yearBtn" title="연도를 직접 입력 (Y)"><span id="yPre"></span><b id="yNum"></b><span id="yPost">년</span></button><input id="yearIn" inputmode="numeric" hidden aria-label="연도 입력"><p id="yEra"></p></div>
+
+<div id="mode" class="bar">
+  <button data-mode="globe">지구본</button><button data-mode="flat">평면도</button>
+  <i></i>
+  <button id="regions" aria-haspopup="true">지역</button>
+</div>
+
+<div id="acts" class="bar">
+  <button id="bFind" title="찾기 (Ctrl+F)"></button><button id="bLayer" title="표시 설정"></button><button id="bScene" title="장면"></button><button id="bShot" title="그림으로 저장 (Ctrl+S)"></button><button id="bClean" title="전체 화면 (Ctrl: 필기구 창)"></button><button id="bSound" title="효과음 크기" aria-haspopup="true"></button><button id="bNote" title="패치노트"></button><button id="bHelp" title="단축키 (?)"></button>
+</div>
+
+<nav id="tools" class="bar" aria-label="칠판 도구"></nav>
+<div id="opts" class="pop"></div>
+
+<div id="find" class="pop" hidden><input id="findIn" placeholder="나라, 도시, 사건, 산맥, 강" autocomplete="off"><ul id="findOut"></ul></div>
+<div id="regionPop" class="pop" hidden></div>
+<div id="layerPop" class="pop" hidden></div>
+<div id="volPop" class="pop" hidden></div>
+<div id="notePop" class="pop" hidden></div>
+<div id="helpPop" class="pop" hidden></div>
+<div id="askPop" class="pop" hidden></div>
+<div id="scenes" class="pop" hidden></div>
+
+<aside id="card" aria-live="polite"></aside>
+<div id="tip"></div>
+<div id="hint"></div>
+
+<footer id="time">
+  <button id="tHide" title="연도 줄 내리기" aria-label="연도 줄 내리기"></button>
+  <div id="tctl">
+    <button id="tPrev" title="이전 사건 (Ctrl+←)"></button><button id="tPlay" title="재생 (Space)"></button><button id="tNext" title="다음 사건 (Ctrl+→)"></button>
+    <button id="tSpeed" title="재생 속도"></button>
+  </div>
+  <canvas id="tape" tabindex="0" role="slider" aria-label="연도"></canvas>
+</footer>
+<button id="tShow" title="연도 줄 올리기" hidden></button>
+<button id="unclean" title="메뉴 보이기 (Esc)"></button>
+<input type="file" id="file" accept=".json" hidden>
+
+<div id="splash"><div><b>세계사 강의 보드</b><span id="sMsg">지도를 펼치는 중</span><em><i id="sBar"></i></em></div></div>
+
+<script src="js/pre.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>

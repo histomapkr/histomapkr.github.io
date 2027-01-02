@@ -1,0 +1,3 @@
+// 가장 먼저 읽는 준비 코드: 지형 조각 받기와 불러오기 막대
+window.HB={tiles:{},tile(k,src){const t=HB.tiles[k]||(HB.tiles[k]={});const old=()=>{const im=new Image();im.src=src;return im.decode().then(()=>createImageBitmap(im)).catch(()=>im)};/* 그림을 파일 덩어리로 넘기면 화면을 그리는 쪽이 아니라 뒤에서 풀린다 */let p;try{const i=src.indexOf(','),s=src.slice(i+1);let u;if(Uint8Array.fromBase64)u=Uint8Array.fromBase64(s);else{const a=atob(s);u=new Uint8Array(a.length);for(let k=0;k<a.length;k++)u[k]=a.charCodeAt(k)}p=createImageBitmap(new Blob([u],{type:src.slice(5,src.indexOf(';'))})).catch(old)}catch{p=old()}p.then(b=>{t.im=b;HB.tileN++;HB.dirty&&HB.dirty('map')})}};
+HB.step=(p,m)=>{sBar.style.width=p+'%';if(m)sMsg.textContent=m};

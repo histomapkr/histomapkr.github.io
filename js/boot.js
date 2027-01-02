@@ -1,0 +1,5 @@
+// 자료를 차례로 불러오고 앱을 켠다. file:// 로도 열리도록 모두 <script>로 읽는다.
+{const L=[['data/content.js',3,'나라와 사건을 읽는 중'],['data/base.js',12,'해안선과 강을 그리는 중'],['data/globe.js',30,'지형을 펼치는 중'],['data/borders.js',74,'국경 1만여 개를 읽는 중'],['data/detail.js',75],['js/core.js',78],['js/icons.js',78],['js/globe.js',79],['js/flat.js',80],['js/labels.js',82],['js/timeline.js',84],['js/fx.js',85],['js/card.js',86],['js/board.js',88],['js/scenes.js',90],['js/sound.js',92],['js/notes.js',93],['js/main.js',94,'지도를 펼치는 중']];
+// 웹에서는 큰 자료를 미리 한꺼번에 받아 둔다
+if(location.protocol!=='file:')for(const [src] of L){const k=document.createElement('link');k.rel='preload';k.as='script';k.href=src;document.head.append(k)}
+let i=0;const next=()=>{if(i>=L.length){for(const f of ['data/sfx.js','data/flags.js']){const s=document.createElement('script');s.src=f;document.body.append(s)}return}const [src,p,m]=L[i++];HB.step(p,m);const s=document.createElement('script');s.src=src;s.onload=()=>setTimeout(next);s.onerror=()=>{sMsg.textContent=src+' 파일을 읽지 못했습니다'};document.body.append(s)};next()}
